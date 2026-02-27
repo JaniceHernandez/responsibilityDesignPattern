@@ -7,33 +7,35 @@ This project implements an automated waste management system using the **Chain o
 Municipalities and cities face challenges in efficiently collecting and disposing of waste. This system automates the process by triggering the appropriate waste collector based on the type and capacity of each container.
 
 ## UML Class Diagram
-
+<img width="1686" height="1290" alt="responsibilityPattern UML Diagram" src="https://github.com/user-attachments/assets/e5176fa8-704e-4aeb-b2b9-7feb5a35e04a" />
 
 ## Components
 
-### WasteContainer
-- Represents a waste container with a specific type (e.g., Organic, Recyclable, Hazardous) and a capacity.
-- Methods:
-  - `getType()` - Returns the type of waste.
-  - `getCapacity()` - Returns the current capacity of the container.
+The elements of the **Chain of Responsibility** design pattern in this system include:
 
-### WasteCollector (Interface)
-- Defines the standard interface for all waste collectors in the chain.
-- Methods:
-  - `setNextCollector(WasteCollector nextCollector)` - Sets the next handler in the chain.
-  - `collect(WasteContainer container)` - Handles the collection of a waste container if applicable.
+### Request
+- Represents the action or operation that needs to be performed.
+- In this system, the request is a **WasteContainer** that needs collection and disposal.
 
-### Concrete Waste Collectors
-- **OrganicWasteCollector** - Handles containers of type "Organic".
-- **RecyclableWasteCollector** - Handles containers of type "Recyclable".
-- **HazardousWasteCollector** - Handles containers of type "Hazardous".
-- Each collector checks if it can handle the container; if not, it passes it to the next collector in the chain.
+### Handler
+- An object that can process the request.
+- In this system, the **WasteCollector** interface defines the handler behavior, deciding whether it can process the waste container or pass it along the chain.
 
-### WasteCollectionChain
-- Initializes and links all concrete waste collectors in a chain.
-- Method:
-  - `collectWaste(WasteContainer container)` - Starts the collection process by sending the container through the chain.
+### Chain
+- A series of handlers linked together.
+- In this system, the **WasteCollectionChain** connects multiple collectors (Organic, Recyclable, Hazardous) in a defined sequence.
 
-### Main Class: AutomatedWasteManagement
-- Simulates the waste collection process by creating waste containers and passing them through the `WasteCollectionChain`.
-- Demonstrates how containers are handled by the appropriate collectors.
+### Client
+- The object that initiates the request.
+- In this system, the **AutomatedWasteManagement** main class acts as the client, sending containers into the chain for processing.
+
+### Concrete Handlers
+- Specific implementations of the handler interface with logic to process requests.
+- In this system:
+  - **OrganicWasteCollector** – handles organic waste containers.
+  - **RecyclableWasteCollector** – handles recyclable waste containers.
+  - **HazardousWasteCollector** – handles hazardous waste containers.
+
+### Context
+- The environment in which handlers operate, possibly including additional information required for processing.
+- In this system, the context is the **set of waste containers** with their type and capacity, which the collectors use to determine collection actions.
